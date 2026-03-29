@@ -16,7 +16,7 @@ const passport = require("passport");
 const User = require("./Models/user.js");
 
 
-
+const dbUrl = process.env.MONGO_ATLAS;
 
 main()
 .then(()=>{
@@ -26,7 +26,7 @@ main()
     console.log("DB ERROR : ", err);
 })
 
-const dbUrl = process.env.MONGO_ATLAS;
+
 
 async function main(){
    await mongoose.connect(dbUrl);
