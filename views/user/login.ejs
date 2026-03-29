@@ -1,0 +1,59 @@
+<% layout("layouts/boilerplate") -%>
+<body>
+    
+    <div class="row">
+        <div class="col-4 offset-4">
+
+            <br>
+            <h1> login to wanderlust!!! </h1>
+            <br>
+
+            <form method="post" action="/users/login">
+                <div class="mb-3">
+                    <input 
+                        type="text" 
+                        placeholder="username here" 
+                        class="form-control" 
+                        name="username" 
+                        required
+                    >
+                </div>
+            
+                <div class="mb-3">
+                    <div class="input-group">
+                        <input 
+                            type="password" 
+                            placeholder="password here" 
+                            class="form-control" 
+                            name="password" 
+                            id="password"
+                            required
+                        >
+                        <button class="btn btn-outline-secondary" type="button" id="togglePassword">
+                            <i class="fa-solid fa-eye" id="eyeIcon"></i>
+                        </button>
+                    </div>
+                </div>
+              
+                <button type="submit" class="btn btn-dark">login</button>
+            </form> 
+
+        </div>
+    </div>
+
+    <script>
+        document.getElementById("togglePassword").addEventListener("click", () => {
+            const input = document.getElementById("password");
+            const icon = document.getElementById("eyeIcon");
+
+            if (input.type === "password") {
+                input.type = "text";
+                icon.classList.replace("fa-eye", "fa-eye-slash");
+            } else {
+                input.type = "password";
+                icon.classList.replace("fa-eye-slash", "fa-eye");
+            }
+        });
+    </script>
+
+</body>

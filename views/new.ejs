@@ -1,0 +1,54 @@
+<% layout('layouts/boilerplate') -%>
+
+<body>
+  <div class="row">
+    <div class="col-8 offset-2">
+      <br>
+      <h1> Create new listing </h1>
+      <br>
+    <form method="post" action="/listings" enctype="multipart/form-data">
+        <div class="mb-3">
+          <label for="title" class="form-label">Title</label>
+          <input type="text" placeholder="Add a catchy title" class="form-control" name ="listing[title]" id="title" required >
+        </div>
+    
+         <div class="mb-3">
+          <label for="description" class="form-label">Description</label>
+          <textarea placeholder="Add a catchy description" class="form-control" name ="listing[description]" id="description" required ></textarea>
+        </div>
+    
+         <div class="mb-3">
+          <label for="image" class="form-label">Image</label>
+          <input type="file" placeholder="Add a image" class="form-control" name ="image" id="image" required >
+        </div>
+
+        <div class="row">
+          <div class="mb-3 col-md-4">
+            <label for="price" class="form-label">Price</label>
+            <input type="number" placeholder="enter price"  class="form-control" name ="listing[price]" id="price" required >
+          </div>
+
+          <div class="mb-3 col-md-8">
+            <label for="country" class="form-label">Country</label>
+            <input type="text" placeholder="enter country"  class="form-control" name ="listing[country]" id="country" required>
+          </div>
+    
+        </div>
+    
+         
+         <div class="mb-3">
+          <label for="location" class="form-label">Location</label>
+          <input type="text" placeholder="enter location" class="form-control" name ="listing[location]" id="location"  required>
+        </div>
+  
+        <button type="submit" class="btn btn-dark">Submit</button>
+    </form> 
+    </div>
+  </div>
+     
+</body>
+
+
+
+
+

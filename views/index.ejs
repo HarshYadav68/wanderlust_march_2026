@@ -1,0 +1,29 @@
+<% layout('layouts/boilerplate.ejs') -%>
+<body class="main-page-body">
+
+
+    <div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1 mt-5 mb-3 ">
+    <% for(let data of datas){ %>
+        <a href ="/listings/<%=data.id%>" class="listing-link" > 
+
+
+            <div></div>
+            <div class="card col listing-card " style="width: 25rem;">
+                <img src="<%=data.image.url%>" class="card-img-top" alt="listing_image" style="height: 20rem;">
+                <div class="card-body">
+                    <p class="card-text">
+                        <b> <%=data.title%> </b>
+                        <br>
+                        <b> &#8377; <%=data.price.toLocaleString("en-IN")%> </b>
+                    </p>
+                </div>
+            </div>
+            
+
+        </a> 
+    <% } %>
+
+    </div>
+</body>
+
+

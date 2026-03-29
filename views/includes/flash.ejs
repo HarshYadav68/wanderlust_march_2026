@@ -1,0 +1,28 @@
+
+<div class="row">
+  <div class="col-4 offset-4">
+
+      <% if(successMsg.length > 0) { %>
+        <div class="alert alert-success mt-3 fade show" id="flash-msg" role="alert">
+          <%= successMsg[0] %>
+        </div>
+      <% } %>
+
+      <% if(errorMsg.length > 0) { %>
+        <div class="alert alert-danger mt-3 fade show" id="flash-msg" role="alert">
+          <%= errorMsg[0] %>
+        </div>
+      <% } %>
+
+  </div>
+</div>
+
+<script>
+  setTimeout(() => {
+    let flashMsg = document.getElementById("flash-msg");
+    if(flashMsg) {
+      flashMsg.classList.remove("show");  
+      setTimeout(() => flashMsg.remove(), 500);
+    }
+  }, 3000);
+</script>
